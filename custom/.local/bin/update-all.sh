@@ -11,23 +11,33 @@ echo ""
 echo "Updating system packages..."
 "$SCRIPT_DIR"/update-system-packages.sh
 
-echo ""
-echo "Updating manually installed cargo packages..."
-cargo-install-update install-update --all
+if command -v cargo &>/dev/null; then
+  echo ""
+  echo "Updating manually installed cargo packages..."
+  cargo-install-update install-update --all
+fi
 
-echo ""
-echo "Updating brew packages..."
-brew update || (rm -rf "$(brew --cache)" && brew update)
-brew upgrade
+if command -v brew &>/dev/null; then
+  echo ""
+  echo "Updating brew packages..."
+  brew update || (rm -rf "$(brew --cache)" && brew update)
+  brew upgrade
+fi
 
-echo ""
-echo "Updating snaps..."
-sudo snap refresh
+if command -v snap &>/dev/null; then
+  echo ""
+  echo "Updating snaps..."
+  sudo snap refresh
+fi
 
-echo ""
-echo "Updating mise tools..."
-mise upgrade
+if command -v mise &>/dev/null; then
+  echo ""
+  echo "Updating mise tools..."
+  mise upgrade
+fi
 
-echo ""
-echo "Updating uv tools..."
-uv tool upgrade --all
+if command -v uv &>/dev/null; then
+  echo ""
+  echo "Updating uv tools..."
+  uv tool upgrade --all
+fi
