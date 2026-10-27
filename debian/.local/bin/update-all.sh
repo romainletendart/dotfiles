@@ -21,9 +21,18 @@ echo "Updating manually installed cargo packages..."
 cargo-install-update install-update --all
 
 echo ""
+echo "Updating brew packages..."
+brew update || (rm -rf "$(brew --cache)" && brew update)
+brew upgrade
+
+echo ""
 echo "Updating snaps..."
 sudo snap refresh
 
 echo ""
 echo "Updating mise tools..."
 mise upgrade
+
+echo ""
+echo "Updating uv tools..."
+uv tool upgrade --all
