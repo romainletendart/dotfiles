@@ -9,12 +9,7 @@ sudo -- fwupdmgr refresh --force && fwupdmgr update
 
 echo ""
 echo "Updating system packages..."
-sudo -- bash -c "apt update && apt upgrade"
-
-echo ""
-echo "Updating manually installed debian packages..."
-"$SCRIPT_DIR"/update-extra-package-ghostty.sh
-"$SCRIPT_DIR"/update-extra-package-neovim.sh
+"$SCRIPT_DIR"/update-system-packages.sh
 
 echo ""
 echo "Updating manually installed cargo packages..."
