@@ -5,7 +5,7 @@ set -eu
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 
 echo "Updating firmware..."
-sudo -- fwupdmgr refresh --force && fwupdmgr update
+fwupdmgr refresh --force && fwupdmgr get-updates && fwupdmgr update
 
 echo ""
 echo "Updating system packages..."
