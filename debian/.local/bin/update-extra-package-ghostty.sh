@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -eu
+set -euo pipefail
 
 TEMP_DIR="$(mktemp --directory)"
 
@@ -16,7 +16,7 @@ GH_REPO="dariogriffo/ghostty-debian"
 LATEST_TAG_NAME="$(gh release --repo "$GH_REPO" list --json tagName,isLatest | jq --raw-output 'map( select( .isLatest == true ) ) | .[0].tagName')"
 
 OS_CODENAME="$(lsb_release --codename --short)"
-LATEST_VERSION="$(echo "$LATEST_TAG_NAME" | tr '+' '-')+$OS_CODENAME"
+LATEST_VERSION="$(echo "$LATEST_TAG_NAME" | tr '+' '-')~$OS_CODENAME"
 INSTALLED_VERSION="$(dpkg-query --showformat='${Version}' --show ghostty || echo "UNINSTALLED")"
 
 [[ "$LATEST_VERSION" = "$INSTALLED_VERSION" ]] && echo "ghostty is already up-to-date." && exit 0
