@@ -27,7 +27,7 @@ fi
 if command -v snap &>/dev/null; then
   echo ""
   echo "Updating snaps..."
-  sudo snap refresh
+  run0 snap refresh
 fi
 
 if command -v mise &>/dev/null; then

@@ -38,4 +38,4 @@ tar --create --file "neovim.tar.gz" usr
 fakeroot alien --to-deb --description="heavily refactored vim fork" --version="$LATEST_VERSION" --verbose "neovim.tar.gz"
 
 # Install it
-sudo dpkg --install "neovim_$LATEST_VERSION"*.deb
+run0 dpkg --install "neovim_$LATEST_VERSION"*.deb

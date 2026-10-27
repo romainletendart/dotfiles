@@ -27,4 +27,4 @@ gh release --repo "$GH_REPO" download "$LATEST_TAG_NAME"
 KERNEL_RELEASE="$(uname --kernel-release)"
 ARCH="${KERNEL_RELEASE##*-}"
 
-sudo apt install --fix-broken "./ghostty_${LATEST_VERSION}_$ARCH.deb"
+run0 apt install --fix-broken "./ghostty_${LATEST_VERSION}_$ARCH.deb"
