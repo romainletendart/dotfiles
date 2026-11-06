@@ -35,6 +35,10 @@ if [ -f ~/.bash_prompt ]; then
   source ~/.bash_prompt
 fi
 
+if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+fi
+
 # cargo
 if [ -f "$HOME/.cargo/env" ]; then
   . "$HOME/.cargo/env"
