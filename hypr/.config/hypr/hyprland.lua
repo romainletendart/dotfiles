@@ -23,7 +23,7 @@ require("monitors")
 -- Set programs that you use
 local terminal = "ghostty"
 local fileManager = "thunar"
-local menu = "wofi --show drun"
+local menu = "wofi --show drun,run"
 
 -------------------
 ---- AUTOSTART ----
