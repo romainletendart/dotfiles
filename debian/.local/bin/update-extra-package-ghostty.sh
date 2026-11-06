@@ -22,9 +22,10 @@ INSTALLED_VERSION="$(dpkg-query --showformat='${Version}' --show ghostty || echo
 [[ "$LATEST_VERSION" = "$INSTALLED_VERSION" ]] && echo "ghostty is already up-to-date." && exit 0
 
 echo "ghostty needs to be updated..."
-gh release --repo "$GH_REPO" download "$LATEST_TAG_NAME"
 
 KERNEL_RELEASE="$(uname --kernel-release)"
 ARCH="${KERNEL_RELEASE##*-}"
 
-run0 apt install --fix-broken "./ghostty_${LATEST_VERSION}_$ARCH.deb"
+gh release --repo "$GH_REPO" download "$LATEST_TAG_NAME" --pattern '*'"${OS_CODENAME}_${ARCH}.deb"
+
+run0 apt install --fix-broken ./ghostty_*.deb
