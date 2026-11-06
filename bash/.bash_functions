@@ -113,3 +113,10 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
 	command rm -f -- "$tmp"
 }
+
+function emoji() {
+  local emoji_db_path=~/.local/share/emoji-index/emojis.txt
+  [ ! -d "$(dirname "$emoji_db_path")" ] && mkdir --parents "$(dirname "$emoji_db_path")"
+  [ ! -f "$emoji_db_path" ] && curl -fL -o "$emoji_db_path" https://raw.githubusercontent.com/11xx/emoji-index/master/emojis.txt
+  line=$(fzf < "$emoji_db_path") && printf '%s' "${line%% |*}" | wl-copy
+}
