@@ -12,8 +12,9 @@
 # She comes in colours everywhere...
 alias exa='exa --icons=always --git'
 alias eza='eza --icons=always --git'
-alias ezal='eza -lsnew'
-alias ll='ezal'
+alias ll='eza --long'
+alias llr='eza --long --sort=newest'
+alias lt='eza --tree'
 alias ls='ls --color=always'
 alias grep='grep --color=always'
 alias pacman='pacman --color=always'
@@ -72,6 +73,7 @@ alias githubize='git rebase --ignore-date origin/master'
 alias sed='sed --follow-symlinks'
 alias gitsed='git-iter sed --follow-symlinks'
 alias ssh='TERM=ansi ssh'
+alias gl='glab-tui'
 
 # History
 shopt -s histappend # Append current shell's history to .bash_history instead of wiping out what was already in it.
