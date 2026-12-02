@@ -41,3 +41,9 @@ if command -v uv &>/dev/null; then
   echo "Updating uv tools..."
   uv tool upgrade --all
 fi
+
+if command -v nvim &>/dev/null; then
+  echo ""
+  echo "Updating LazyVim plugins..."
+  nvim --headless -c 'Lazy! sync' -c Mason -c MasonUpdate -c 'echo ""' -c 'autocmd User MasonUpdateAllComplete quitall' -c MasonUpdateAll
+fi
